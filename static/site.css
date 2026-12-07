@@ -76,8 +76,8 @@ h1, h2, h3 { margin: 0; }
 p { margin: 0 0 var(--space-4); }
 .hero { padding-block: var(--space-12) var(--space-8); }
 .hero h1 { font: var(--type-display); letter-spacing: var(--type-display-tracking); margin-bottom: var(--space-4); }
-.hero .lead { margin-bottom: var(--space-6); }
-.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hero .lead { margin-bottom: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
 
 section + section, .banner + section { padding-top: var(--space-12); }
 h2 { font: var(--type-title-lg); letter-spacing: var(--type-title-lg-tracking); margin-bottom: var(--space-4); }
