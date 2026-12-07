@@ -18,8 +18,15 @@ jobs:
   build:
     name: Build the site
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The address Pages serves the site at: nibkeep.github.io until nibkeep.org is
+      # its custom domain, then nibkeep.org.
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Install Zola
         run: |
           archive="zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
@@ -28,7 +35,7 @@ jobs:
           echo "${ZOLA_SHA256}  ${archive}" | sha256sum --check -
           tar --extract --gzip --file "$archive"
       - name: Build the site
-        run: ./zola build
+        run: ./zola build --base-url "${{ steps.pages.outputs.base_url }}"
       # The site as built here, for the job below to publish.
       - name: Keep the site to publish
         if: github.event_name != 'pull_request'

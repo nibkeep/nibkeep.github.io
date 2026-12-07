@@ -11,7 +11,7 @@ zola serve    # serves the site at http://127.0.0.1:1111 and rebuilds it on ever
 zola build    # writes the site into public/
 ```
 
-Every push to `main` builds the site and publishes it (`.github/workflows/pages.yml`). A pull request builds it without publishing.
+Every push to `main` builds the site and publishes it (`.github/workflows/pages.yml`), at the address Pages serves it at. A pull request builds it without publishing.
 
 ## What is where
 
