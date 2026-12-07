@@ -11,7 +11,7 @@ generate_feeds = false
 smart_punctuation = true
 
 [extra]
-documentation = "https://nibkeep.github.io/nibkeep/"
+documentation = "https://nibkeep.org/nibkeep/"
 source = "https://github.com/nibkeep/nibkeep"
 crate = "https://crates.io/crates/nibkeep-cli"
 api = "https://docs.rs/nibkeep"
