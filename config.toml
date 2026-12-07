@@ -1,0 +1,17 @@
+base_url = "https://nibkeep.org"
+title = "NibKeep"
+description = "NibKeep is a local-first, peer-to-peer system for personal and family data. It needs no company's server."
+default_language = "en"
+
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[markdown]
+smart_punctuation = true
+
+[extra]
+documentation = "https://nibkeep.github.io/nibkeep/"
+source = "https://github.com/nibkeep/nibkeep"
+crate = "https://crates.io/crates/nibkeep-cli"
+api = "https://docs.rs/nibkeep"

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set page_title = config.title %}
+{%- set page_description = config.description %}
+{%- if page %}
+{%- set page_title = page.title ~ " · " ~ config.title %}
+{%- if page.description %}{% set page_description = page.description %}{% endif %}
+{%- endif %}
+<title>{% block title %}{{ page_title }}{% endblock title %}</title>
+<meta name="description" content="{{ page_description }}">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{{ current_url | default(value=config.base_url) }}">
+<link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+<link rel="icon" href="{{ get_url(path='favicon-64.png') }}" sizes="64x64" type="image/png">
+<link rel="preload" href="{{ get_url(path='fonts/IBMPlexSans-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ get_url(path='tokens.css', cachebust=true) }}">
+<link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NibKeep">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_description }}">
+<meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
+<meta property="og:image" content="{{ get_url(path='social.png') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The NibKeep logo">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="{{ get_url(path='/') }}">
+      <picture>
+        <source srcset="{{ get_url(path='logo-dark.svg') }}" media="(prefers-color-scheme: dark)">
+        <img src="{{ get_url(path='logo.svg') }}" alt="NibKeep" width="92" height="32">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="button button--ghost" href="{{ config.extra.documentation }}">Documentation</a>
+      <a class="button button--ghost" href="{{ config.extra.source }}">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+{% block content %}{% endblock content %}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="site-footer__links" aria-label="Project">
+      <a href="{{ config.extra.documentation }}">Documentation</a>
+      <a href="{{ config.extra.source }}">Source</a>
+      <a href="{{ config.extra.crate }}">crates.io</a>
+      <a href="{{ config.extra.source }}/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="{{ config.extra.source }}/blob/main/SECURITY.md">Security</a>
+      <a href="{{ config.extra.source }}/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+    <p>The code is licensed under the MIT license or the Apache License 2.0, at your option. The documentation and specifications are licensed under CC BY 4.0.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <h1>Personal and family data, on your own devices, for decades</h1>
+  <p class="lead">NibKeep is a local-first, peer-to-peer system for personal and family data. It keeps a typed, versioned graph of the things in your life, such as people, places, events, photos, books, lists and passwords, with their files. It copies that graph between your devices and those of the people you share it with, and needs no company's server.</p>
+  <div class="actions">
+    <a class="button button--primary" href="{{ config.extra.documentation }}">Read the documentation</a>
+    <a class="button" href="{{ config.extra.source }}">Browse the source</a>
+  </div>
+</section>
+
+<div class="banner" role="note">
+  {% include "partials/icon-info.html" %}
+  <p><strong>Early development.</strong> The crates are at 0.x, and their API still changes. The formats are at version 1: they change only by new versions, which every later version of NibKeep reads.</p>
+</div>
+
+<section aria-labelledby="principles">
+  <h2 id="principles">What it is built for</h2>
+  <div class="points">
+    <article class="point">
+      <h3>Never lose data</h3>
+      <p>Every change is kept and says who made it, so any past state can be restored. NibKeep knows where every file is and says when it has too few copies.</p>
+    </article>
+    <article class="point">
+      <h3>Private by default</h3>
+      <p>Data is encrypted end to end, with separate keys for each space. You share a space with exactly the people you choose: a partner, a household, the whole family.</p>
+    </article>
+    <article class="point">
+      <h3>The network is optional</h3>
+      <p>Each device holds what it needs and works offline, and syncs whenever it reaches another. No account with any company is needed.</p>
+    </article>
+    <article class="point">
+      <h3>Your data outlives NibKeep</h3>
+      <p>The formats and the sync protocol are documented and versioned. Everything exports to ordinary files, with checksums that standard tools can check.</p>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="try">
+  <h2 id="try">Try it</h2>
+  <p>NibKeep is written in Rust. Its command-line tool, <code>nib</code>, installs from crates.io with <code>nibsync</code> beside it:</p>
+  <pre><code>cargo install --locked nibkeep-cli</code></pre>
+  <p>A program of your own takes the engine as one crate, <a href="{{ config.extra.api }}"><code>nibkeep</code></a>. The <a href="{{ config.extra.documentation }}">documentation</a> says what NibKeep is for, how it is built and why, and which formats it stores and sends.</p>
+</section>
+{% endblock content %}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>NibKeep</title>
+<rect width="256" height="256" rx="56" fill="#1F3B57"/>
+<g transform="translate(0 -4)">
+<path d="M64 48 H89.6 V65 H115.2 V48 H140.8 V65 H166.4 V48 H192 V110 C192 168 148 190 132.5 216 V146.04 A11 11 0 1 0 123.5 146.04 V216 C108 190 64 168 64 110 Z" fill="#F6F1E7" fill-rule="evenodd"/>
+<circle cx="128" cy="136" r="5.5" fill="#E8A33D"/>
+</g></svg>

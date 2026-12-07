@@ -1,0 +1,122 @@
+/* NibKeep's site in the apps' style. Every value is a token from tokens.css, which tool/build_assets.py writes. */
+
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* Density follows the input: pointer by default, touch where the pointer is coarse. */
+:root { --nk-h: var(--size-control); --nk-pad: var(--space-3); --nk-label: var(--type-label); }
+@media (pointer: coarse) {
+  :root { --nk-h: var(--size-control-touch); --nk-pad: var(--space-4); --nk-label: var(--type-label-lg); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--text);
+  font: var(--type-body-lg);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--size-page) + 2 * var(--space-4));
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.skip { position: absolute; inset-inline-start: var(--space-4); top: var(--space-2); padding: var(--space-2) var(--space-3);
+  background: var(--surface-overlay); border-radius: var(--radius-md); box-shadow: var(--shadow-pop); z-index: 1; }
+.skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); box-shadow: none; }
+
+/* Buttons: primary, secondary and ghost, as the Button card draws them. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--nk-h);
+  padding: 0 var(--nk-pad);
+  border: 1px solid var(--stroke-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: var(--nk-label);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast);
+}
+.button:hover { color: var(--text); background-image: linear-gradient(var(--fill-hover), var(--fill-hover)); }
+.button:active { background-image: linear-gradient(var(--fill-pressed), var(--fill-pressed)); }
+.button--primary { background: var(--primary); border-color: transparent; color: var(--on-primary); }
+.button--primary:hover { background: var(--primary-hover); background-image: none; color: var(--on-primary); }
+.button--primary:active { background: var(--primary-pressed); background-image: none; }
+.button--ghost { background: transparent; border-color: transparent; padding: 0 var(--space-2); }
+
+/* The header: the logo and the ghost commands, over a hairline. */
+.site-header { border-bottom: 1px solid var(--stroke); }
+.site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-3); }
+.brand { display: block; border-radius: var(--radius-sm); }
+.brand img { height: var(--size-control); width: auto; }
+.site-nav { display: flex; gap: var(--space-1); margin-inline-end: calc(-1 * var(--space-2)); }
+
+/* The page */
+h1, h2, h3 { margin: 0; }
+p { margin: 0 0 var(--space-4); }
+.hero { padding-block: var(--space-12) var(--space-8); }
+.hero h1 { font: var(--type-display); letter-spacing: var(--type-display-tracking); margin-bottom: var(--space-4); }
+.hero .lead { margin-bottom: var(--space-6); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+section + section, .banner + section { padding-top: var(--space-12); }
+h2 { font: var(--type-title-lg); letter-spacing: var(--type-title-lg-tracking); margin-bottom: var(--space-4); }
+h3 { font: var(--type-title); margin-bottom: var(--space-2); }
+
+.banner { display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--accent-subtle); }
+.banner p { margin: 0; }
+.banner strong { font-weight: 600; }
+.icon { flex: none; width: var(--size-icon); height: var(--size-icon); }
+.banner .icon { color: var(--accent); margin-top: var(--space-half); }
+
+.points { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+/* 640px is breakpoint-medium; a media query cannot read a custom property. */
+@media (min-width: 640px) { .points { grid-template-columns: 1fr 1fr; } }
+.point { padding: var(--space-4); border: 1px solid var(--stroke); border-radius: var(--radius-lg); background: var(--surface-raised); }
+.point p { margin: 0; color: var(--text-muted); }
+
+code { font-family: var(--font-mono); font-size: inherit; }
+pre {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  overflow-x: auto;
+}
+pre code { font: var(--type-code); }
+
+.prose { padding-block: var(--space-12); }
+.prose h1 { font: var(--type-title-lg); letter-spacing: var(--type-title-lg-tracking); margin-bottom: var(--space-6); }
+.prose h2 { margin-top: var(--space-8); }
+.prose ul, .prose ol { margin: 0 0 var(--space-4); padding-inline-start: var(--space-6); }
+
+/* The footer, sunken under a hairline. */
+.site-footer { margin-top: var(--space-16); border-top: 1px solid var(--stroke); background: var(--surface-sunken); color: var(--text-muted); font: var(--type-body); }
+.site-footer .wrap { padding-block: var(--space-6); }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
+.site-footer p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
