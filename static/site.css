@@ -1,4 +1,4 @@
-/* NibKeep's site in the apps' style. Every value is a token from tokens.css, which tool/build_assets.py writes. */
+/* NibKeep's site in the apps' style. Every value is a token from tokens.css, which is generated from the style's tokens. */
 
 @font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
